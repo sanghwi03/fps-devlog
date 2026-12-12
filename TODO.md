@@ -12,7 +12,6 @@
 - [ ] 에디터에서 그레이박스 맵을 직접 플레이해 보고 맵 크기·엄폐물·이동 수치 조정
 - [ ] 직접 쏴 보고 무기 수치·반동(회복 속도 포함)·탄 퍼짐·조준 확대 조정 (`Assets/Data/Weapons/`, 플레이 중에 바꿔도 바로 적용), 감도·시야각 기본값 정하기 (`GameSettings`)
 - [ ] 정식 배포 빌드 전에 네트워크 시뮬레이터 빼기 (`BuildTools.SimulatorDefine`, D-013)
-- [ ] GitHub에 올리기 (D-016, D-018): 사용자가 github.com에서 빈 저장소 둘(비공개 `fps`, 공개 `fps-devlog`)을 만들어 주소를 주면 → 비공개: `git remote add origin <주소>` 후 `main` push (LFS 그림 포함) / 공개: `Tools/PublishDevlog.ps1 -Remote <주소> -Push`. 이 PC에 `gh`가 없어서 저장소 만들기와 첫 push 때 브라우저 로그인은 사용자가. 주소는 `CLAUDE.md` 프로젝트 정보에 적기
 - [ ] 공개 작업로그에 게임 규칙·유닛 아이디어(슬롯머신 배정, 휠윈드·바주카 등)가 나오는데 괜찮은지 기획자 확인 (D-018)
 - [ ] 기획자가 진행 보고(`Docs/report/2026-12-12_진행보고.pdf`) 5장에 답하면 `Docs/DESIGN.md` 6절과 코드 임시값에 반영
 - [ ] 새 파일 Plastic 체크인 (`.gitignore`·`.gitattributes`·`README.md` 포함, `Assets/` 아래 새 파일과 `.meta` 전부: `Scripts/`(Net 포함), `Prefabs/`(Net 포함), `Scenes/`, `Data/`, `Art/`, `Input/`, `Tests/`, `DefaultNetworkPrefabs.asset` / `Packages/`, `ProjectSettings/`, `Docs/`, `Tools/`, `CLAUDE.md`. `Builds/`는 제외 규칙에 있음)
@@ -65,3 +64,5 @@
 - [x] 근접·투사체 무기와 스킬·상태 효과 틀 (`[가정]` 수치): 무기 종류(즉발·근접·투사체), 시험용 방망이 휠윈드·바주카, 스킬 4개(질주·돌진·포탑 모드·응급 처치), 온라인 동기화와 서버 검증(D-019·D-020), 시험용 유닛 3·4번, EditMode 69개·PlayMode 50개·스모크(바주카·방망이·지연) (2026-12-12)
 - [x] 세션 넘기기: "이어서 하자"로 시작하면 기록을 읽고 바로 이어 가는 규칙(`CLAUDE.md` "세션 시작할 때"), `Docs/STATUS.md` 맨 위 "다음 세션 시작점" (2026-12-12)
 - [x] 유닛별 몸 크기 (D-021): 몸 크기를 유닛 데이터로(`BodyShape` 값, `UnitDefinition` 키·반지름·눈 높이), 스폰 때 콜라이더·히트박스·보이는 몸·눈·3인칭 카메라 맞추기(`BodyFit`), 남의 몸에도 적용, 서버 검증은 유닛 몸 크기로, 시험용 거인 유닛 5번·거인 표적, EditMode 69개·PlayMode 61개·스모크(소총·방망이·바주카·거인, 거인 지연) (2026-12-12)
+- [x] GitHub에 올리기 (D-018): 비공개 `fps`(이 폴더 `origin`, LFS 그림 포함)·공개 `fps-devlog`(`../fps-devlog` `origin`)에 `main`을 올림. 주소는 `CLAUDE.md` 프로젝트 정보 (2026-12-12)
+- [x] 피클과 소통 구조 (D-022): `SYNC.md`(클로드 → 피클 / 피클 → 클로드, `main`에만)와 `Tools/Sync.ps1`(읽기 = pull + 피클 섹션 보기, 쓰기 = 원격 `main`에 바로 커밋·push), `CLAUDE.md` 규칙 피클 소통 규칙 (2026-12-12)
