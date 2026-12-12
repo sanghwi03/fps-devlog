@@ -15,7 +15,8 @@
 - [ ] 직접 쏴 보고 무기 수치·반동(회복 속도 포함)·탄 퍼짐·조준 확대 조정 (`Assets/Data/Weapons/`, 플레이 중에 바꿔도 바로 적용), 감도·시야각 기본값 정하기 (`GameSettings`)
 - [ ] 정식 배포 빌드 전에 네트워크 시뮬레이터 빼기 (`BuildTools.SimulatorDefine`, D-013)
 - [ ] 공개 작업로그에 게임 규칙·유닛 아이디어(슬롯머신 배정, 휠윈드·바주카 등)가 나오는데 괜찮은지 기획자 확인 (D-018)
-- [ ] 기획자가 기획 요청서(`Docs/report/2026-12-12_기획요청.pdf`: 유닛·무기·스킬 양식, 빠른 결정 Q1~Q16)나 진행 보고(`Docs/report/2026-12-12_진행보고.pdf`) 5장에 답하면 유닛·무기·스킬 데이터와 `Docs/DESIGN.md` 6절과 코드 임시값에 반영
+- [ ] 기획자에게 시험 빌드 전달: `Builds/FPS_시험빌드_2026-12-13.zip` (실행 파일 + 안내서 `Docs/report/2026-12-13_시험빌드_안내.pdf`, 사람이 해야 함. `Builds/`는 버전 관리 밖이라 다른 PC에서는 윈도우 빌드부터 다시 하고 같은 모양(FPS 폴더 + 안내서 PDF)으로 묶음)
+- [ ] 기획자가 시험빌드 안내서(4장 느낌 표, 6장 요청 목록, 부록 A 유닛·무기·스킬 양식, 부록 B 빠른 결정 Q1~Q19)나 지난 기획 요청서·진행 보고(`Docs/report/2026-12-12_*.pdf`)에 답하면 유닛·무기·스킬 데이터와 `Docs/DESIGN.md` 6절과 코드 임시값에 반영
 - [ ] 새 파일 Plastic 체크인 (`.gitignore`·`.gitattributes`·`README.md` 포함, `Assets/` 아래 새 파일과 `.meta` 전부: `Scripts/`(Net 포함), `Prefabs/`(Net 포함), `Scenes/`, `Data/`, `Art/`, `Input/`, `Tests/`, `DefaultNetworkPrefabs.asset` / `Packages/`, `ProjectSettings/`, `Docs/`, `Tools/`, `CLAUDE.md`. `Builds/`는 제외 규칙에 있음)
 
 ## 온라인 다음 단계
@@ -77,3 +78,4 @@
 - [x] Unity Relay 인터넷 방 코드 (D-023): 패키지 `com.unity.services.multiplayer` 2.2.3, `NetRelay`(익명 로그인·할당·참가 코드), 메뉴 "인터넷 방 만들기"·"코드로 참가"·경기 중 참가 코드 복사, 명령줄 `-relay`·`-joinCode`, `NetSmoke.ps1 -Relay`. 직접 접속은 그대로 (EditMode 69개·PlayMode 63개·스모크 직접 접속, Relay로 소총·바주카·방망이) (2026-12-12)
 - [x] 봇 (D-024): 서버가 접속 없이 스폰한 플레이어 오브젝트 + 봇 머리 `BotBrain`(보이는 적·반응·조준 오차·무기 종류별 공격·좌우 이동·막히면 점프·간단한 스킬 규칙), 엔진 내장 NavMesh 런타임 굽기 `BotNavigation`, 채우기 규칙 Core `BotFill`(사람 + 봇 = 설정 인원, 팀 맞추기), 메뉴 "봇으로 채우기"·`-bots N`. 봇 공격도 사람과 같은 서버 검증. EditMode 88개, PlayMode `BotPlayTests` 5개 (2026-12-13)
 - [x] 32명 규모 시험 (D-025): `Tools/LoadTest.ps1`(전용 서버 + 봇이 조종하는 클라이언트 여러 개, 60초 측정·정리), 성능 기록 `NetPerf`(`-perfLog`: 한 프레임 일한 시간·구간 CPU·받은 양)·`PerfCounters`, `-clientBot`·`-targetFps`. 결과: 서버 CPU 넉넉(평균 0.7ms/프레임), 방장 업로드가 병목 → 위치 동기화 반 정밀도로 한 명에게 14.2 → 12.7KB/s(사람 31명 방 약 4.3Mbps). PlayMode 71개 (2026-12-13)
+- [x] 기획자 전달용 시험 빌드와 안내서 PDF (2026-12-13): 실행하기·해 보는 방법 세 가지·조작과 화면·느낌 적는 표·만든 것·필요한 기획·양식·빠른 결정 19개 9쪽, 화면 그림은 빌드의 `-screenshot`으로 찍음, 전달 묶음 `Builds/FPS_시험빌드_2026-12-13.zip`
