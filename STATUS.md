@@ -5,13 +5,13 @@ _마지막 갱신: 2026-12-12_
 ## 다음 세션 시작점
 _"이어서 하자"로 시작하면 여기부터 본다 (순서는 `CLAUDE.md` "세션 시작할 때")._
 
-- **끝낸 상태 (2026-12-12):** 게임 코드는 `main`(772fd36)까지 합쳐져 있고, 그 위에 작업 브랜치 셋이 차례로 쌓여 커밋돼 있다: `feature/planner-report`(진행 보고 PDF) → `feature/public-devlog`(작업로그 공개 준비, D-018) → `feature/weapon-skill-framework`(근접·투사체 무기와 스킬·상태 효과 틀, D-019·D-020). 맨 위 `feature/weapon-skill-framework`를 `main`에 합치면 셋 다 들어감 (사용자 확인. 합쳤으면 이 줄을 고친다). EditMode 69개·PlayMode 50개·두 프로세스 자동 확인(소총·바주카·방망이, 지연 있음/없음) 모두 통과. GitHub 원격 저장소는 아직 없음 (공개 작업로그 저장소는 이 PC의 `../fps-devlog`에만)
+- **끝낸 상태 (2026-12-12):** 모든 작업이 Git `main`에 합쳐져 있고 작업 브랜치는 없다 (진행 보고 PDF, 작업로그 공개 준비 D-018, 근접·투사체 무기와 스킬·상태 효과 틀 D-019·D-020까지). 커밋 안 한 변경 없음. EditMode 69개·PlayMode 50개·두 프로세스 자동 확인(소총·바주카·방망이, 지연 있음/없음) 모두 통과. GitHub 원격 저장소는 아직 없음 (공개 작업로그 저장소는 이 PC의 `../fps-devlog`에만)
 - **바로 할 일: 유닛별 몸 크기** (기획 전 기반 다지기 6개 중 3번. 1·2번 무기·스킬 틀은 끝남). 좀비·거대 유닛처럼 몸 크기가 다른 유닛이 나올 것에 대비. 지금 `BodyShape`는 모두 같은 상수(키 1.8m·반지름 0.35m·눈높이 1.62m·머리/다리 경계)
   - 첫 단계: `UnitDefinition`에 몸 크기(키·반지름·눈높이, 부위 경계는 키에 비례할지 따로 둘지)를 넣고, `BodyShape`를 상수 대신 값(구조체)으로 바꿔 유닛마다 들고 다니게. `PlayerAvatar.Spawn`에서 CharacterController·히트박스 캡슐·몸 모양·눈 위치에 적용
   - 같이 할 것: 서버 검증(`ShotValidation` 머리 높이·몸 겉면 거리, `PositionHistory`, 근접·폭발 `AreaAttack`)도 맞은 사람의 유닛 몸 크기를 써야 함. 생성기에 크기가 다른 시험용 유닛 하나, PlayMode 테스트(큰 몸 머리 높이·근접 반경), 스모크
   - 관련 파일 (`BodyShape.`를 쓰는 곳): `Assets/Scripts/Game/BodyShape.cs`·`UnitDefinition.cs`·`PlayerAvatar.cs`·`Hitbox.cs`·`AreaAttack.cs`·`PlayerWeapon.cs`·`ICombatAuthority.cs`·`LocalPracticeHarness.cs`·`TargetDummy.cs`, `Assets/Scripts/Net/ShotValidation.cs`·`NetGameServer.cs`·`NetPlayer.cs`·`NetHudSource.cs`, `Assets/Scripts/Editor/GreyboxMapBuilder.cs`(프리팹 몸 크기)
 - **그다음 후보:** 4 Unity Relay(인터넷 너머 접속) → 5 봇(빈자리 채우기·혼자 시험) → 6 32명 규모 시험. 서버 이동 속도 검사(D-010, 이제 질주·돌진·고정 상태를 고려해야 함), 맞은 방향 표시, 키 바꾸기
-- **사용자 쪽 일 (알려 주면 그것부터 반영):** 직접 해 본 느낌(감도·반동·이동·판정·이름표·남의 몸 자세, 방망이 휠윈드·바주카·스킬 E), 세 작업 브랜치를 `main`에 합칠지, 정식 기획서(유닛·수치·스킬), 진행 보고 PDF를 기획자에게 전달하고 5장 "기획 확인 요청" 답 받기, github.com에서 빈 저장소 둘(비공개 `fps`, 공개 `fps-devlog`, README·.gitignore·license 없이) 만들어 주소 알려 주기 (주소가 오면 비공개는 `git remote add origin` + push, 공개는 `Tools/PublishDevlog.ps1 -Remote <주소> -Push`. 첫 push 때 브라우저 로그인은 사용자가), 공개 작업로그에 게임 규칙·유닛 아이디어가 나오는데 괜찮은지 기획자 확인, 새 파일 Plastic 체크인
+- **사용자 쪽 일 (알려 주면 그것부터 반영):** 직접 해 본 느낌(감도·반동·이동·판정·이름표·남의 몸 자세, 방망이 휠윈드·바주카·스킬 E), 정식 기획서(유닛·수치·스킬), 진행 보고 PDF를 기획자에게 전달하고 5장 "기획 확인 요청" 답 받기, github.com에서 빈 저장소 둘(비공개 `fps`, 공개 `fps-devlog`, README·.gitignore·license 없이) 만들어 주소 알려 주기 (주소가 오면 비공개는 `git remote add origin` + push, 공개는 `Tools/PublishDevlog.ps1 -Remote <주소> -Push`. 첫 push 때 브라우저 로그인은 사용자가), 공개 작업로그에 게임 규칙·유닛 아이디어가 나오는데 괜찮은지 기획자 확인, 새 파일 Plastic 체크인
 
 ## 한 줄 요약
 온라인 대전이 붙었고, 조작감·판정을 한 차례 다듬었고, 남의 몸이 어디를 보는지·조준/재장전 중인지와 팀(색·이름표)이 보이게 됐음. 같은 빌드로 방을 만들거나(호스트) 참가해서 서버가 돌리는 매치(팀 자동 배정 → 슬롯머신 → 스폰 → 사격 → 사망 화면 → 리스폰 → 결과)를 같이 할 수 있다. 서버 사격 검증은 지연을 고려하고(최근 위치 기록), 게임 중 Esc로 감도·시야각 등을 바꿀 수 있다. 혼자 해 보는 연습 모드도 있다. 기획 전에 무기 종류(즉발·근접 휠윈드·투사체 바주카)와 스킬·상태 효과 틀을 `[가정]` 수치로 미리 짜 둠. 정식 UI·실제 유닛은 아직 없음.
