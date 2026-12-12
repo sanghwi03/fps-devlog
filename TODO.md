@@ -13,7 +13,7 @@
 - [ ] 직접 쏴 보고 무기 수치·반동(회복 속도 포함)·탄 퍼짐·조준 확대 조정 (`Assets/Data/Weapons/`, 플레이 중에 바꿔도 바로 적용), 감도·시야각 기본값 정하기 (`GameSettings`)
 - [ ] 정식 배포 빌드 전에 네트워크 시뮬레이터 빼기 (`BuildTools.SimulatorDefine`, D-013)
 - [ ] 공개 작업로그에 게임 규칙·유닛 아이디어(슬롯머신 배정, 휠윈드·바주카 등)가 나오는데 괜찮은지 기획자 확인 (D-018)
-- [ ] 기획자가 진행 보고(`Docs/report/2026-12-12_진행보고.pdf`) 5장에 답하면 `Docs/DESIGN.md` 6절과 코드 임시값에 반영
+- [ ] 기획자가 기획 요청서(`Docs/report/2026-12-12_기획요청.pdf`: 유닛·무기·스킬 양식, 빠른 결정 Q1~Q16)나 진행 보고(`Docs/report/2026-12-12_진행보고.pdf`) 5장에 답하면 유닛·무기·스킬 데이터와 `Docs/DESIGN.md` 6절과 코드 임시값에 반영
 - [ ] 새 파일 Plastic 체크인 (`.gitignore`·`.gitattributes`·`README.md` 포함, `Assets/` 아래 새 파일과 `.meta` 전부: `Scripts/`(Net 포함), `Prefabs/`(Net 포함), `Scenes/`, `Data/`, `Art/`, `Input/`, `Tests/`, `DefaultNetworkPrefabs.asset` / `Packages/`, `ProjectSettings/`, `Docs/`, `Tools/`, `CLAUDE.md`. `Builds/`는 제외 규칙에 있음)
 
 ## 온라인 다음 단계
@@ -66,3 +66,4 @@
 - [x] 유닛별 몸 크기 (D-021): 몸 크기를 유닛 데이터로(`BodyShape` 값, `UnitDefinition` 키·반지름·눈 높이), 스폰 때 콜라이더·히트박스·보이는 몸·눈·3인칭 카메라 맞추기(`BodyFit`), 남의 몸에도 적용, 서버 검증은 유닛 몸 크기로, 시험용 거인 유닛 5번·거인 표적, EditMode 69개·PlayMode 61개·스모크(소총·방망이·바주카·거인, 거인 지연) (2026-12-12)
 - [x] GitHub에 올리기 (D-018): 비공개 `fps`(이 폴더 `origin`, LFS 그림 포함)·공개 `fps-devlog`(`../fps-devlog` `origin`)에 `main`을 올림. 주소는 `CLAUDE.md` 프로젝트 정보 (2026-12-12)
 - [x] 피클과 소통 구조 (D-022): `SYNC.md`(클로드 → 피클 / 피클 → 클로드, `main`에만)와 `Tools/Sync.ps1`(읽기 = pull + 피클 섹션 보기, 쓰기 = 원격 `main`에 바로 커밋·push), `CLAUDE.md` 규칙 피클 소통 규칙 (2026-12-12)
+- [x] 기획자용 기획 요청서 PDF `Docs/report/2026-12-12_기획요청.pdf` (A4 5쪽: 급한 순서 기획 요청 R1~R13, 유닛·무기·스킬 양식, 빠른 결정 16개, 만들어 둔 기능) (2026-12-12)
