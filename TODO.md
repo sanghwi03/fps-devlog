@@ -8,7 +8,7 @@
 - [ ] 대기실에서 방 설정 바꾸기 (73의 남은 조각: 목표 킬·제한 시간·최대 인원·닉네임 표시·봇, 지금은 방을 만들 때만)
 - [ ] 같이 앉아서 정하기 (텐트 6차): 점프력·이동 속도 전체(버니합 2차 1번과 함께), 소리
 - [ ] 우클릭 메뉴를 찾기 쉽게 (텐트 6차: 우클릭 내보내기를 쓰는 법을 몰랐음. 봇에게는 메뉴가 안 떠서 혼자서는 못 해 봄). 안내서·대기실 안내를 손볼지 텐트와 정하기
-- [ ] 직접 해 보기: 대기실에서 내보내기 (두 화면: 이름 우클릭 → 메뉴의 "내보내기", 메뉴 밖 클릭·Esc로 닫기, 메뉴 위치가 화면 끝에서 안 잘리는지, 내보내진 쪽 메뉴의 이유, 다시 들어오기)
+- [ ] 직접 해 보기: 대기실에서 내보내기 (두 화면: 이름 우클릭 → 메뉴의 "내보내기", 메뉴 밖 클릭·Esc로 닫기, 메뉴 위치가 화면 끝에서 안 잘리는지, 내보내진 쪽 메뉴의 이유, 다시 들어오기. 경기 중에는 Caps Lock 점수판에서 같은 메뉴, Caps Lock을 누르면 대문자가 켜지는 것이 거슬리는지)
 - [ ] 진영 바닥 PlayMode 테스트 둘은 색(`TeamZone.ShownColor`)으로 봄. `-nographics`로 돌리게 되면 `ShowsAlly`로 바꿔야 함
 - [ ] 직접 해 보기: 쉐도우(은신이 실제 화면에서 얼마나 보이는지, 등 뒤 2배, 위를 보고 도약)·배티(1.5배 점프, 벽 너머까지 가는 초음파에 걸렸을 때 흔들림, 자동 흡혈: 붙으면 HP가 차오르는지·발밑 원·초당 250이 세거나 약한지). 수치는 `Assets/Data/Units/Unit_Shadow`·`Unit_Batty`, `Weapons/Weapon_ShadowDagger`·`Weapon_BattyBite`, `Skills/Skill_ShadowLeap`·`Skill_BattySonic`, 흔들림 폭은 `PlayerCameraRig.ShakeDegrees`
 - [ ] 직접 해 보기: 스파클(충전 감각, 조준선이 적 화면에서 어떻게 보이는지, 순간이동 8m)·피냐타(산탄 퍼짐·거리, 폭탄 던지는 감각). 수치는 `Assets/Data/Weapons/Weapon_ChargeBeam`·`Weapon_CandyShotgun`·`Weapon_CandyBomb`, `Assets/Data/Skills/`
@@ -75,6 +75,7 @@
 - [ ] 정식 출시 (3차 78번): Steam·유료·계정(계정 레벨 37번), 한국어·영어
 
 ## 완료
+- [x] 게임 중 강퇴를 Caps Lock으로 (기획 7차, 2026-12-15, PR #28): Caps Lock을 누르면 마우스 커서와 점수판이 같이 뜨고 이름 우클릭 → 내보내기 메뉴. 다시 누르거나 화면을 누르거나 Esc면 닫힘 (`CombatHud.ToggleScoreboardPin`, 입력 액션 `ScoreboardCursor`). 떠 있는 동안 설정 화면·"나가기" 버튼은 숨김
 - [x] 배티 자동 흡혈 (텐트 6차, 2026-12-15, PR #27, D-037): 좌클릭 물기 대신 반경 3m 안의 모든 적에게서 0.2초마다 50(초당 250), 깎은 만큼 회복. 서버·연습 모드가 대상을 정함 (`AutoDrain`, `NetGameServer.UpdateDrains`), 발밑 범위 원 `DrainRing`, 봇은 다가가기만. 무기 에셋 `Weapon_BattyBite` → `Weapon_BattyDrain`. 두 프로세스 `-Unit 12`는 호스트만 0번 유닛(`HostUnitId`)
 - [x] 투명 버그 고침 (텐트 6차, 2026-12-15): 방장(호스트) 화면에서 1인칭 유닛 봇의 몸이 그림자만 남던 것. 1인칭 몸 숨기기를 내 몸에만 (`PlayerCameraRig.HidesBodyInFirstPerson`, `PlayerAvatar.SetLocal`이 정함). 재현 테스트 `BotPlayTests.Bots_FirstPersonUnit_BodyVisibleOnHostScreen`
 - [x] 방장이 남을 다른 팀으로 옮기기 (기획 73의 세 번째 조각, 텐트 6차에서도 요청, 2026-12-15): 대기실 이름 우클릭 메뉴 맨 위 "X팀으로 옮기기" (`NetHudSource.ChooseMoveTeam`·`CanMoveTeam` → `NetPlayer.RequestMoveTeam` → `NetGameServer.MoveTeam`). `[가정]` 대기실에서만, 사람 수 차이 2명 규칙, 봇·방장 자신은 안 됨, 준비 그대로·알림 없음. 메뉴 항목을 목록 하나로 (자리·클릭·그리기). 두 프로세스 확인 `-Kick`에 옮겼다 되돌리기와 경기 중 안 되는지
