@@ -4,7 +4,7 @@
 - (없음)
 
 ## 다음
-- [ ] 직접 해 보기: 대기실에서 내보내기 (두 화면: 버튼 두 번, 내보내진 쪽 메뉴의 이유, 다시 들어오기)
+- [ ] 직접 해 보기: 대기실에서 내보내기 (두 화면: 이름 우클릭 → 메뉴의 "내보내기", 메뉴 밖 클릭·Esc로 닫기, 메뉴 위치가 화면 끝에서 안 잘리는지, 내보내진 쪽 메뉴의 이유, 다시 들어오기)
 - [ ] 진영 바닥 PlayMode 테스트 둘은 색(`TeamZone.ShownColor`)으로 봄. `-nographics`로 돌리게 되면 `ShowsAlly`로 바꿔야 함
 - [ ] 직접 해 보기: 쉐도우(은신이 실제 화면에서 얼마나 보이는지, 등 뒤 2배, 위를 보고 도약)·배티(1.5배 점프, 벽 너머까지 가는 초음파에 걸렸을 때 흔들림, 모든 방향 물기). 수치는 `Assets/Data/Units/Unit_Shadow`·`Unit_Batty`, `Weapons/Weapon_ShadowDagger`·`Weapon_BattyBite`, `Skills/Skill_ShadowLeap`·`Skill_BattySonic`, 흔들림 폭은 `PlayerCameraRig.ShakeDegrees`
 - [ ] 직접 해 보기: 스파클(충전 감각, 조준선이 적 화면에서 어떻게 보이는지, 순간이동 8m)·피냐타(산탄 퍼짐·거리, 폭탄 던지는 감각). 수치는 `Assets/Data/Weapons/Weapon_ChargeBeam`·`Weapon_CandyShotgun`·`Weapon_CandyBomb`, `Assets/Data/Skills/`
@@ -70,6 +70,7 @@
 - [ ] 정식 출시 (3차 78번): Steam·유료·계정(계정 레벨 37번), 한국어·영어
 
 ## 완료
+- [x] 내보내기를 우클릭 메뉴로 (기획 5차 답): 이름 우클릭 → "내보내기"·"취소" 메뉴 (`NetHudSource.OpenKickMenu`·`ChooseKick`), 두 번 누르기 없앰, 대기실 패널 폭 되돌림 (2026-12-15)
 - [x] 준비 안 한 사람이 있으면 방장이 한 번 더 눌러야 시작 (4차 추가 답): `NetPlayer.PressConfirm`·`CountLobbyReady`, 대기실 버튼 글자, `Tools/NetSmoke.ps1`이 두 번 눌러 시작 (2026-12-15)
 - [x] 방장이 대기실에서 내보내기 (3차 73번의 첫 조각): `NetGameServer.Kick`, 팀 칸의 "내보내기" 두 번, `Tools/NetSmoke.ps1 -Kick` (2026-12-15)
 - [x] 기획 4차 답 반영: 팀 진영 바닥색을 아군 기준으로(`TeamZone`), 준비를 안 누른 사람이 있어도 방장이 시작 (2026-12-14)
