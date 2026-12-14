@@ -4,7 +4,6 @@
 - (없음)
 
 ## 다음
-- [ ] 투명 버그 (텐트 6차): 상대 팀·우리 팀 몸이 투명하게 보일 때가 있다고 함 (언제인지 못 좁힘). 쉐도우(아군·적 모두에게 늘 반투명이 기획대로)였는지 먼저 묻고, 쉐도우로 죽었다가 다른 유닛으로 살아나는 경우를 PlayMode 테스트로 확인 (`PlayerAvatar.UpdateStealthLook`·`SetOpacity`)
 - [ ] 배티 흡혈을 자동으로 (텐트 6차): 좌클릭 물기 대신 범위 안의 적에게서 저절로 흡혈. 범위·초당 흡혈량은 `[가정]` 안을 내서 텐트에게 보냄
 - [ ] 같이 앉아서 정하기 (텐트 6차): 점프력·이동 속도 전체(버니합 2차 1번과 함께), 소리
 - [ ] 우클릭 메뉴를 찾기 쉽게 (텐트 6차: 우클릭 내보내기를 쓰는 법을 몰랐음. 봇에게는 메뉴가 안 떠서 혼자서는 못 해 봄). 안내서·대기실 안내를 손볼지 텐트와 정하기
@@ -75,6 +74,7 @@
 - [ ] 정식 출시 (3차 78번): Steam·유료·계정(계정 레벨 37번), 한국어·영어
 
 ## 완료
+- [x] 투명 버그 고침 (텐트 6차, 2026-12-15): 방장(호스트) 화면에서 1인칭 유닛 봇의 몸이 그림자만 남던 것. 1인칭 몸 숨기기를 내 몸에만 (`PlayerCameraRig.HidesBodyInFirstPerson`, `PlayerAvatar.SetLocal`이 정함). 재현 테스트 `BotPlayTests.Bots_FirstPersonUnit_BodyVisibleOnHostScreen`
 - [x] 방장이 남을 다른 팀으로 옮기기 (기획 73의 세 번째 조각, 텐트 6차에서도 요청, 2026-12-15): 대기실 이름 우클릭 메뉴 맨 위 "X팀으로 옮기기" (`NetHudSource.ChooseMoveTeam`·`CanMoveTeam` → `NetPlayer.RequestMoveTeam` → `NetGameServer.MoveTeam`). `[가정]` 대기실에서만, 사람 수 차이 2명 규칙, 봇·방장 자신은 안 됨, 준비 그대로·알림 없음. 메뉴 항목을 목록 하나로 (자리·클릭·그리기). 두 프로세스 확인 `-Kick`에 옮겼다 되돌리기와 경기 중 안 되는지
 - [x] 게임 중 강퇴 (기획 73의 두 번째 조각, 2026-12-15): 서버 `NetGameServer.Kick`이 어느 단계에서나 받음, 경기 중에는 Esc로 커서를 푼 채 Tab 점수판 이름 우클릭 → 대기실과 같은 메뉴 (`CombatHud`가 `HudScoreRow.Kickable` 줄에서 `ICombatHudSource.OpenScoreKickMenu`, 메뉴는 `NetHudSource`가 점수판 위에). 커서가 풀려 있을 때의 우클릭은 정조준 안 함. `[가정]` 내보낸 사람 점수는 팀 점수에 남음. 두 프로세스 확인 `-Kick`에 경기 중 세 번째 라운드
 - [x] 기획자 전달용 새 시험 빌드 (2026-12-15): main(PR #22까지)으로 빌드, 안내서 `Docs/report/2026-12-15_시험빌드_안내.html`·`.pdf`(A4 8쪽: 실행하기·해 보는 방법(봇과 대전·유닛 골라·연습·둘이서)·조작과 화면·질문 번호별 느낌 표(59·60·62·새 전투·대기실)·달라진 것), 새 화면 `Docs/map/ui_menu_1215.png`·`ui_lobby_1215.png`·`ui_match_1215.png`(12-13 그림은 그대로 둠), 유닛 하나만 나오는 방을 여는 바로가기 7개(`-netMode host -listen 127.0.0.1 -bots 10 -unit N`), 묶음 `Builds/FPS_시험빌드_2026-12-15.zip`(약 30MB)
