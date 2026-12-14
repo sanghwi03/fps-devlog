@@ -4,12 +4,13 @@
 - (없음)
 
 ## 다음
-- [ ] 배티 흡혈을 자동으로 (텐트 6차): 좌클릭 물기 대신 범위 안의 적에게서 저절로 흡혈. 범위·초당 흡혈량은 `[가정]` 안을 내서 텐트에게 보냄
+- [ ] 텐트에게 배티 자동 흡혈 `[가정]` 보내고 답 반영: 반경 3m·적마다 초당 250·범위 안 모두·회복 100%·벽에 가리면 안 걸림·숨은 쉐도우도 걸림, **배티끼리는 서로 못 죽임**(그대로 / 회복을 낮춤 / 배티끼리는 안 걸리게). 정해지기 전에는 다음 시험 빌드의 "유닛 골라 해 보기" 배티 바로 가기(`-unit 12`, 봇까지 모두 배티)에서 아무도 못 죽으니, 빌드를 묶기 전에 정하거나 그 바로 가기를 빼기. 값은 `Assets/Data/Weapons/Weapon_BattyDrain.asset`
+- [ ] 대기실에서 방 설정 바꾸기 (73의 남은 조각: 목표 킬·제한 시간·최대 인원·닉네임 표시·봇, 지금은 방을 만들 때만)
 - [ ] 같이 앉아서 정하기 (텐트 6차): 점프력·이동 속도 전체(버니합 2차 1번과 함께), 소리
 - [ ] 우클릭 메뉴를 찾기 쉽게 (텐트 6차: 우클릭 내보내기를 쓰는 법을 몰랐음. 봇에게는 메뉴가 안 떠서 혼자서는 못 해 봄). 안내서·대기실 안내를 손볼지 텐트와 정하기
 - [ ] 직접 해 보기: 대기실에서 내보내기 (두 화면: 이름 우클릭 → 메뉴의 "내보내기", 메뉴 밖 클릭·Esc로 닫기, 메뉴 위치가 화면 끝에서 안 잘리는지, 내보내진 쪽 메뉴의 이유, 다시 들어오기)
 - [ ] 진영 바닥 PlayMode 테스트 둘은 색(`TeamZone.ShownColor`)으로 봄. `-nographics`로 돌리게 되면 `ShowsAlly`로 바꿔야 함
-- [ ] 직접 해 보기: 쉐도우(은신이 실제 화면에서 얼마나 보이는지, 등 뒤 2배, 위를 보고 도약)·배티(1.5배 점프, 벽 너머까지 가는 초음파에 걸렸을 때 흔들림, 모든 방향 물기). 수치는 `Assets/Data/Units/Unit_Shadow`·`Unit_Batty`, `Weapons/Weapon_ShadowDagger`·`Weapon_BattyBite`, `Skills/Skill_ShadowLeap`·`Skill_BattySonic`, 흔들림 폭은 `PlayerCameraRig.ShakeDegrees`
+- [ ] 직접 해 보기: 쉐도우(은신이 실제 화면에서 얼마나 보이는지, 등 뒤 2배, 위를 보고 도약)·배티(1.5배 점프, 벽 너머까지 가는 초음파에 걸렸을 때 흔들림, 자동 흡혈: 붙으면 HP가 차오르는지·발밑 원·초당 250이 세거나 약한지). 수치는 `Assets/Data/Units/Unit_Shadow`·`Unit_Batty`, `Weapons/Weapon_ShadowDagger`·`Weapon_BattyBite`, `Skills/Skill_ShadowLeap`·`Skill_BattySonic`, 흔들림 폭은 `PlayerCameraRig.ShakeDegrees`
 - [ ] 직접 해 보기: 스파클(충전 감각, 조준선이 적 화면에서 어떻게 보이는지, 순간이동 8m)·피냐타(산탄 퍼짐·거리, 폭탄 던지는 감각). 수치는 `Assets/Data/Weapons/Weapon_ChargeBeam`·`Weapon_CandyShotgun`·`Weapon_CandyBomb`, `Assets/Data/Skills/`
 - [ ] 충전을 서버도 더 엄격히 볼지 (누르기 시작을 알리는 RPC). 지금은 직전 발부터 지난 시간만 봄 (D-031)
 - [ ] 직접 해 보기: 레인저(마지막 5발 강화, 정조준 줌·감속)·와인더(예열 0.6초, 쏘는 동안 느림, 키 3m)·슬러거(도는 동안 빠름·받는 피해 감소, 떼면 1초 행동 불가, 키 3m) 느낌. 수치는 `Assets/Data/Weapons/Weapon_DartRifle`·`Weapon_WindupGatling`·`Weapon_SpinBat`, `Assets/Data/Units/Unit_*` (플레이 중 바꿔도 적용)
@@ -74,6 +75,7 @@
 - [ ] 정식 출시 (3차 78번): Steam·유료·계정(계정 레벨 37번), 한국어·영어
 
 ## 완료
+- [x] 배티 자동 흡혈 (텐트 6차, 2026-12-15, PR #27, D-037): 좌클릭 물기 대신 반경 3m 안의 모든 적에게서 0.2초마다 50(초당 250), 깎은 만큼 회복. 서버·연습 모드가 대상을 정함 (`AutoDrain`, `NetGameServer.UpdateDrains`), 발밑 범위 원 `DrainRing`, 봇은 다가가기만. 무기 에셋 `Weapon_BattyBite` → `Weapon_BattyDrain`. 두 프로세스 `-Unit 12`는 호스트만 0번 유닛(`HostUnitId`)
 - [x] 투명 버그 고침 (텐트 6차, 2026-12-15): 방장(호스트) 화면에서 1인칭 유닛 봇의 몸이 그림자만 남던 것. 1인칭 몸 숨기기를 내 몸에만 (`PlayerCameraRig.HidesBodyInFirstPerson`, `PlayerAvatar.SetLocal`이 정함). 재현 테스트 `BotPlayTests.Bots_FirstPersonUnit_BodyVisibleOnHostScreen`
 - [x] 방장이 남을 다른 팀으로 옮기기 (기획 73의 세 번째 조각, 텐트 6차에서도 요청, 2026-12-15): 대기실 이름 우클릭 메뉴 맨 위 "X팀으로 옮기기" (`NetHudSource.ChooseMoveTeam`·`CanMoveTeam` → `NetPlayer.RequestMoveTeam` → `NetGameServer.MoveTeam`). `[가정]` 대기실에서만, 사람 수 차이 2명 규칙, 봇·방장 자신은 안 됨, 준비 그대로·알림 없음. 메뉴 항목을 목록 하나로 (자리·클릭·그리기). 두 프로세스 확인 `-Kick`에 옮겼다 되돌리기와 경기 중 안 되는지
 - [x] 게임 중 강퇴 (기획 73의 두 번째 조각, 2026-12-15): 서버 `NetGameServer.Kick`이 어느 단계에서나 받음, 경기 중에는 Esc로 커서를 푼 채 Tab 점수판 이름 우클릭 → 대기실과 같은 메뉴 (`CombatHud`가 `HudScoreRow.Kickable` 줄에서 `ICombatHudSource.OpenScoreKickMenu`, 메뉴는 `NetHudSource`가 점수판 위에). 커서가 풀려 있을 때의 우클릭은 정조준 안 함. `[가정]` 내보낸 사람 점수는 팀 점수에 남음. 두 프로세스 확인 `-Kick`에 경기 중 세 번째 라운드
