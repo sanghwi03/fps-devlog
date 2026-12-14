@@ -4,7 +4,6 @@
 - (없음)
 
 ## 다음
-- [ ] 준비 안 한 사람이 있으면 방장이 한 번 더 눌러야 시작 (텐트 12-14 22:07 답, 4차 답 파일의 "추가 답". 대기실의 "경기 시작"과 Enter: `NetPlayer.PressConfirm`·`NetHudSource.DrawLobby`)
 - [ ] 직접 해 보기: 대기실에서 내보내기 (두 화면: 버튼 두 번, 내보내진 쪽 메뉴의 이유, 다시 들어오기)
 - [ ] 진영 바닥 PlayMode 테스트 둘은 색(`TeamZone.ShownColor`)으로 봄. `-nographics`로 돌리게 되면 `ShowsAlly`로 바꿔야 함
 - [ ] 직접 해 보기: 쉐도우(은신이 실제 화면에서 얼마나 보이는지, 등 뒤 2배, 위를 보고 도약)·배티(1.5배 점프, 벽 너머까지 가는 초음파에 걸렸을 때 흔들림, 모든 방향 물기). 수치는 `Assets/Data/Units/Unit_Shadow`·`Unit_Batty`, `Weapons/Weapon_ShadowDagger`·`Weapon_BattyBite`, `Skills/Skill_ShadowLeap`·`Skill_BattySonic`, 흔들림 폭은 `PlayerCameraRig.ShakeDegrees`
@@ -15,7 +14,7 @@
 - [ ] 직접 해 보기: 풍선(2단 점프 감각, 5초마다 HP 10이 빠지는 속도, 도망 다니는 재미, 봇 풍선). 수치는 `Assets/Data/Units/Unit_Balloon` (플레이 중 바꿔도 다음 스폰부터 적용)
 - [ ] 풍선 생김새와 터지는 연출·소리 (지금은 보통 몸 캡슐에 총만 없음)
 - [ ] 화면 아래 조작 안내를 유닛에 맞추기 (풍선에도 "좌클릭 사격 · 우클릭 조준 · R 재장전"이 나옴)
-- [ ] 직접 해 보기: 대기실 팀 옮기기·준비, 준비 안 누른 사람을 두고 시작, B팀에서 진영 바닥색 (두 화면)
+- [ ] 직접 해 보기: 대기실 팀 옮기기·준비, 준비 안 누른 사람을 두고 시작(한 번 누르면 "한 번 더 누르면 시작", 3초 안에 다시), B팀에서 진영 바닥색 (두 화면)
 - [ ] 직접 해 보기: 사탕 폭탄에 밀려나는 느낌, 자기 폭탄으로 높이 뛰기 타이밍 (`Weapon_CandyBomb`의 `knockback`·`selfLaunchHeight`)
 - [ ] 직접 해 보기: 발소리가 잘 들리는지·거슬리지 않는지(크기·간격은 `GameAudio`·`Footsteps`), 단검을 겨눠 찌르는 느낌, 산탄 5m 안팎
 - [ ] 직접 해 보기: 튕기는 사탕 폭탄의 거리·튕김 (`Weapon_CandyBomb`의 `bounciness`)
@@ -71,6 +70,7 @@
 - [ ] 정식 출시 (3차 78번): Steam·유료·계정(계정 레벨 37번), 한국어·영어
 
 ## 완료
+- [x] 준비 안 한 사람이 있으면 방장이 한 번 더 눌러야 시작 (4차 추가 답): `NetPlayer.PressConfirm`·`CountLobbyReady`, 대기실 버튼 글자, `Tools/NetSmoke.ps1`이 두 번 눌러 시작 (2026-12-15)
 - [x] 방장이 대기실에서 내보내기 (3차 73번의 첫 조각): `NetGameServer.Kick`, 팀 칸의 "내보내기" 두 번, `Tools/NetSmoke.ps1 -Kick` (2026-12-15)
 - [x] 기획 4차 답 반영: 팀 진영 바닥색을 아군 기준으로(`TeamZone`), 준비를 안 누른 사람이 있어도 방장이 시작 (2026-12-14)
 - [x] 기획 1차 반영 6단계: 풍선(공격 없음·2단 점프·바람 빠짐 점수·처치당하면 상대 3점), D-034. 이것으로 1차 표 유닛 8개가 모두 들어감 (2026-12-14)
