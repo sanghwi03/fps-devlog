@@ -23,7 +23,7 @@
 - [ ] 직접 해 보기: 튕기는 사탕 폭탄의 거리·튕김 (`Weapon_CandyBomb`의 `bounciness`)
 - [ ] 3차 답 남은 것: 방장 넘기기(72), 방 목록·빠른 참가(71)
 - [ ] 직접 해 보기: 결과 화면(Esc·닫기), 사망 화면 "내가 준 피해", 아군 파랑·적 빨강, 같은 닉네임으로 들어가 거절 안내 보기
-- [ ] 금지어 남은 것: (1) 목록의 "공식 디스코드 주소는 예외로 등록"의 실제 주소를 텐트에게 받아야 함 (지금 링크는 `discord.gg` 포함이라 공식 것도 막힘), (2) 짧은 영어 운영 사칭어(GM·mod·staff·system·valve·steam)가 "포함"이라 "Egmont"·"Model"·"Gmail" 같은 이름도 막힘 → "단독"으로 바꿀지 텐트에게 묻기, (3) 채팅이 생기면 `BannedWords.Find(text, forNickname: false)`로 운영 사칭만 풀기
+- [ ] 금지어 남은 것: (1) 텐트가 "공식 디스코드 주소는 나중에 준다"고 함 (9차 2번): 받으면 `discord.gg` 링크 차단의 예외로 넣기 (지금은 공식 주소도 막힘), (2) 텐트 쪽에서 CSV의 GM·mod·staff·system·valve·steam을 "단독"으로 고치면 `Tools/ImportBannedWords.ps1`을 다시 돌리고 `BannedWords.StandaloneOverride`(9차 1번 임시 처리)를 지우기, (3) 채팅이 생기면 `BannedWords.Find(text, forNickname: false)`로 운영 사칭만 풀기
 - [ ] 3차 답 중 큰 작업 (먼저 상의): 방장이 나가면 무작위로 넘기기(72, 지금 연결 방식은 방장 PC가 서버라 그대로는 안 됨), 방 목록·빠른 참가(71). 방장 기능(73)은 내보내기·팀 옮기기·방 설정·경기 중 설정까지 함
 - [ ] 봇 이동 검사 오탐 1번 (2026-12-14, PlayMode 바주카 봇 전투에서 봇 둘이 0.01초에 6.9m·6.5m). 다시 돌려서는 안 나와 원인 모름. 또 나면 `[Net] 이동 검사` 로그의 위치·스폰 뒤 시간부터 본다
 - [ ] 직접 해 보기: 맞은 방향 표시가 잘 읽히는지 (크기·시간은 `CombatHud`의 `DirectionRadius`·`DirectionSeconds`)

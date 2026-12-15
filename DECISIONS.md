@@ -293,3 +293,4 @@
 - 이유: 런타임에 `Docs/`는 없어서 게임 안으로 들어와야 하는데, TextAsset·Resources는 씬 연결이나 폴더 설정(Unity가 만드는 시험 임시 파일이 `Assets/Resources`에 생김)이 필요하다. C# 파일이면 Core가 UnityEngine 없이 읽고 EditMode 테스트로 확인할 수 있고, 빌드·테스트 어디서나 똑같이 들어 있음
 - 대안: `Resources.Load`·씬에 TextAsset 연결 (파일 하나로 편하지만 위의 이유), CSV를 코드로 풀어 쓴 배열 (읽기 쉽지만 목록이 바뀔 때 손으로 고치기 어려움)
 - 주의: `[가정]` "단독"은 이름 전체이거나 띄어쓰기·기호로 나뉜 한 토막이 그 단어일 때. 짧은 영어 운영 사칭어(GM·mod 등)가 "포함"이라 "Egmont" 같은 이름도 막힘 (TODO). "공식 디스코드 주소 예외"는 주소를 아직 못 받아 안 넣음
+- 2026-12-15 추가 (기획 9차 1번): 텐트가 짧은 영어 운영 사칭어(GM·mod·staff·system·valve·steam)를 "단독"으로 하기로 함. CSV는 텐트 구역(`Docs/기획/`)이라 개발 쪽이 못 고치므로 Core `BannedWords.StandaloneOverride`에서 그 여섯 단어만 "단독"으로 덮어씀 (스크립트가 아니라 Core에 둔 이유: EditMode 테스트로 확인되고 CSV를 다시 가져와도 유지됨). CSV가 고쳐지면 덮어쓰기는 무해해지고 지워도 됨
